@@ -20,7 +20,7 @@ final readonly class ValueConversion {
         }
 
         $fallback = null;
-        $fallbackNotices = null;
+        $fallbackNotices = new Notices();
         foreach ($expected instanceof UnionType ? $expected->members : [$expected] as $member) {
             if (!$member instanceof DeclaredType) {
                 continue;
@@ -40,7 +40,7 @@ final readonly class ValueConversion {
             }
         }
 
-        if ($fallback === null || $fallbackNotices === null) {
+        if ($fallback === null) {
             return null;
         }
 
